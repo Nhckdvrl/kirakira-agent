@@ -16,6 +16,7 @@ owner 联合事务）。我们的 ledger 还没有那个原语，所以这里**�
 """
 from __future__ import annotations
 
+import json
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
@@ -26,7 +27,7 @@ from agent.plugin_composition.context import Context
 from agent.plugin_composition.effect import Effect
 from agent.plugin_composition.model import ServiceKey
 
-from plugins.ledger.contract import ContentPart
+from plugins.ledger.contract import ContentPart, ContentReferences, json_value
 
 ActorKind = Literal["agent", "user"]
 AudienceKind = Literal["agent_and_user", "user_only"]
@@ -54,6 +55,12 @@ class OperationProof(BaseModel):
     request_id: str
     session_id: str | None = None
     args: Mapping[str, object] = Field(default_factory=dict)
+
+
+def check_proof(part: ContentPart) -> ContentReferences:
+    """账本只收登记过的内容类型；没有这条校验，写操作会先生效、再因结果写不进账本而失败。"""
+    OperationProof.model_validate_json(json.dumps(json_value(part.value)))
+    return ContentReferences()
 
 
 @dataclass(frozen=True, slots=True)
