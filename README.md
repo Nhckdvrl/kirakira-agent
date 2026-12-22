@@ -106,4 +106,4 @@ See the [development workflow](docs/engineering/development-workflow.md) for the
 
 ## License
 
-[MIT](LICENSE). See also the [third-party notices](third_party/THIRD_PARTY.md).
+[MIT](LICENSE).

@@ -45,7 +45,7 @@ uv run --frozen --no-sync python -m eval.recall_cost \
 
 ## 一条命令重算全部免密钥证据
 
-[为什么不用现成的](../docs/architecture/why-not-off-the-shelf.md)那一页上所有不需要密钥的数字，由一条命令重算出来——设计性质对照、主动交互的反馈边界、以及每轮召回开销：
+不需要密钥的数字由一条命令重算出来：设计性质对照、主动交互的反馈边界、以及每轮召回开销：
 
 ```sh
 uv run --frozen --no-sync python -m eval.offline_evidence \
@@ -77,7 +77,7 @@ uv run --frozen --no-sync python -m eval.memory_guarantees   --seed-turns 30 --l
 
 对照基线是最常见的做法：把本轮问题做向量检索取最近邻若干条、正文贴进提示词、不记录这一轮给过什么。两边跑同一批消息与同一组向量，比的是设计不是检索质量。报告给出五项：索引增长后同一请求重渲染是否逐字节一致；越权读取（未呈现过／跨 scope／伪造 ref）是否被拒而合法读取仍放行；每次召回是否带可追责来源；请求里已有的原文是否仍被重复注入；呈现材料是否都是真实原文的逐字节切片。
 
-限度与基线的公平性写在报告的 `claim_limits` 和 `caveat` 里：这不等于防注入，模型发起新查询仍可在同一 scope 内浮出新原文；现成方案也完全可以自己缓存每轮材料。完整论证见[为什么不用现成的记忆方案](../docs/architecture/why-not-off-the-shelf.md)。
+限度与基线的公平性写在报告的 `claim_limits` 和 `caveat` 里：这不等于防注入，模型发起新查询仍可在同一 scope 内浮出新原文；现成方案也完全可以自己缓存每轮材料。
 
 ## 主动交互的反馈边界：穷举而非抽样
 

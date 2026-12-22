@@ -6,8 +6,7 @@ retrieval receipt and bounds on the proactive feedback loop. Those are the
 claims an interviewer is entitled to see run, so they should not be spread
 across three entry points with three output formats.
 
-This runs all three model-free suites and prints one table keyed to the claims
-on `docs/architecture/why-not-off-the-shelf.md`:
+This runs all three model-free suites and prints one table:
 
 * design properties against a stock retrieval memory, and against the same
   stock memory with a per-request cache, which is the obvious rebuttal;

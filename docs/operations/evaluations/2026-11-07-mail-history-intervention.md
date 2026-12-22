@@ -52,7 +52,7 @@
 
 ## 这一轮之前还有一次无效运行
 
-同一套夹具在 2026-11-06 09:18 UTC 跑过一次，**48 次全部超时**，没有任何有效观察。原因不是夹具也不是模型：`plugins/akasha/plugin.py` 里 `live_graph` 叠了两个 `@asynccontextmanager`，显式召回一打开就抛 `TypeError`。那是修前一个相关缺陷时留下的另一半，经过写在[对比页](../../architecture/why-not-off-the-shelf.md)和 `e2111543`。修掉之后第一例从 426 秒超时变成 66 秒通过。
+同一套夹具在 2026-11-06 09:18 UTC 跑过一次，**48 次全部超时**，没有任何有效观察。原因不是夹具也不是模型：`plugins/akasha/plugin.py` 里 `live_graph` 叠了两个 `@asynccontextmanager`，显式召回一打开就抛 `TypeError`。那是修前一个相关缺陷时留下的另一半，经过见提交 `e2111543`。修掉之后第一例从 426 秒超时变成 66 秒通过。
 
 那次运行的记录不计入本页任何数字。
 

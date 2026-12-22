@@ -11,7 +11,6 @@
 
 ## 设计与实现
 
-- [为什么不用现成的](architecture/why-not-off-the-shelf.md)：记忆与主动交互各自的差别在哪、怎么当场验证，以及明确不声称什么。
 - [产品定位与设计依据](architecture/design-direction.md)：三条特色的机制与取舍，以及读过的设计输入。
 - [记忆架构](architecture/memory.md)：学习循环、两条检索通道、原文证据、窗口规则与开销。
 - [Runtime 架构](architecture/overview.md)：统一执行主链、所有权、生命周期和恢复。
@@ -24,7 +23,6 @@
 - [评测复现](../eval/README.md)：环境、模型条件、开销测量与质量对照的完整命令。
 - [工程工作流](engineering/development-workflow.md)：实现、验证、交付与目录维护。
 - [维护脚本](../scripts/README.md)：源码校验、迁移、场景验证和清理命令。
-- [第三方来源声明](../third_party/THIRD_PARTY.md)：上游来源、逐文件摘要、采纳与拒绝记录。
 
 ## 当前状态与后续工作
 

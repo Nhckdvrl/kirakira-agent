@@ -4,7 +4,7 @@
 
 ## 源码核对与修改范围
 
-核对基线为本项目 `fe1387c`，参考版本为[固定提交 bc8cbcbc](https://github.com/kachofugetsu09/akashic-agent/tree/bc8cbcbcb3e88c5f550031b1678f7b527293c3e2)。95 个登记的 Python 文件覆盖 Tools、工具加载、文件、Shell、Host Execution、Web、MCP、托管进程、Workloads、命令、技能和子任务：改动前 90 个逐字节一致，另外 5 个是已有的发行名称或路径适配，以及 zsh 快照的别名展开修复。参考版本在这些工具后端没有新增变更；不能把界面更新当成工具执行落后。
+核对基线为本项目 `fe1387c`，参考版本为固定提交 `bc8cbcbc`。95 个登记的 Python 文件覆盖 Tools、工具加载、文件、Shell、Host Execution、Web、MCP、托管进程、Workloads、命令、技能和子任务：改动前 90 个逐字节一致，另外 5 个是已有的发行名称或路径适配，以及 zsh 快照的别名展开修复。参考版本在这些工具后端没有新增变更；不能把界面更新当成工具执行落后。
 
 这不是全仓升级到该提交。来源基线仍由 `UPSTREAM.json` 记录，界面 CSS 与所有可选外部账号也不在这次核对结论中。以下读取问题在两边的基线中都存在，修复记录在 `patches/tool-io-bounds.patch`。
 

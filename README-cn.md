@@ -100,4 +100,4 @@ npm run typecheck
 
 ## License
 
-[MIT](LICENSE)，另见[第三方声明](third_party/THIRD_PARTY.md)。
+[MIT](LICENSE)
