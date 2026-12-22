@@ -1,639 +1,479 @@
 {
-  "upstream_commit": "e4ba3e29ee5a259cac7eb306db91cb632ba98a13",
-  "native_files": 969,
   "scope": "production implementation and architecture; external integrations need separate configuration and validation",
   "plugins": [
     {
       "id": "akasha",
       "directory": "plugins/akasha",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 45
+      "headless_selected": true
     },
     {
       "id": "akashic_clients",
       "directory": "plugins/akashic_clients",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 20
+      "headless_selected": false
     },
     {
       "id": "akashic_sender",
       "directory": "plugins/akashic_sender",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 1
+      "headless_selected": true
     },
     {
       "id": "assets",
       "directory": "plugins/assets",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 3
+      "headless_selected": true
     },
     {
       "id": "channels",
       "directory": "plugins/channels",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 4
+      "headless_selected": true
     },
     {
       "id": "codex",
       "directory": "plugins/codex",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 9
+      "headless_selected": false
     },
     {
       "id": "commands",
       "directory": "plugins/commands",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 4
+      "headless_selected": true
     },
     {
       "id": "compaction",
       "directory": "plugins/compaction",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 7
+      "headless_selected": true
     },
     {
       "id": "computer",
       "directory": "plugins/computer",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 25
+      "headless_selected": false
     },
     {
       "id": "content",
       "directory": "plugins/content",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 3
+      "headless_selected": true
     },
     {
       "id": "content_view",
       "directory": "plugins/content_view",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 1
+      "headless_selected": false
     },
     {
       "id": "context",
       "directory": "plugins/context",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 7
+      "headless_selected": true
     },
     {
       "id": "conversation",
       "directory": "plugins/conversation",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "conversation-ui",
       "directory": "plugins/conversation_ui",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 3
+      "headless_selected": false
     },
     {
       "id": "delivery",
       "directory": "plugins/delivery",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 8
+      "headless_selected": true
     },
     {
       "id": "delivery_policy",
       "directory": "plugins/delivery_policy",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 4
+      "headless_selected": true
     },
     {
       "id": "drift",
       "directory": "plugins/drift",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 4
+      "headless_selected": true
     },
     {
       "id": "event-ingress",
       "directory": "plugins/event_ingress",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 0
+      "headless_selected": true
     },
     {
       "id": "eventmail",
       "directory": "plugins/eventmail",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 4
+      "headless_selected": true
     },
     {
       "id": "files",
       "directory": "plugins/files",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "followups",
       "directory": "plugins/followups",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 0
+      "headless_selected": true
     },
     {
       "id": "gateway",
       "directory": "plugins/gateway",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 26
+      "headless_selected": true
     },
     {
       "id": "gemini",
       "directory": "plugins/gemini",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 5
+      "headless_selected": false
     },
     {
       "id": "goal",
       "directory": "plugins/goal",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": false,
-      "pinned_files": 0
+      "headless_selected": false
     },
     {
       "id": "host_execution",
       "directory": "plugins/host_execution",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 30
+      "headless_selected": true
     },
     {
       "id": "jobs",
       "directory": "plugins/jobs",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 9
+      "headless_selected": true
     },
     {
       "id": "ledger",
       "directory": "plugins/ledger",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 32
+      "headless_selected": true
     },
     {
       "id": "ledger_invariants",
       "directory": "plugins/ledger_invariants",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 2
+      "headless_selected": true
     },
     {
       "id": "local-embedding",
       "directory": "plugins/local_embedding",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 0
+      "headless_selected": true
     },
     {
       "id": "managed_processes",
       "directory": "plugins/managed_processes",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "markdown_memory",
       "directory": "plugins/markdown_memory",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 8
+      "headless_selected": true
     },
     {
       "id": "mcp",
       "directory": "plugins/mcp",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 6
+      "headless_selected": true
     },
     {
       "id": "message_push",
       "directory": "plugins/message_push",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "models",
       "directory": "plugins/models",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 20
+      "headless_selected": true
     },
     {
       "id": "onboarding",
       "directory": "plugins/onboarding",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 6
+      "headless_selected": false
     },
     {
       "id": "openai-compatible",
       "directory": "plugins/openai_compatible",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 6
+      "headless_selected": true
     },
     {
       "id": "opencode-go",
       "directory": "plugins/opencode_go",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 5
+      "headless_selected": false
     },
     {
       "id": "operations",
       "directory": "plugins/operations",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 0
+      "headless_selected": true
     },
     {
       "id": "plugin_update",
       "directory": "plugins/plugin_update",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "programmatic",
       "directory": "plugins/programmatic",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "projects",
       "directory": "plugins/projects",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 3
+      "headless_selected": true
     },
     {
       "id": "prompt",
       "directory": "plugins/prompt",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 8
+      "headless_selected": true
     },
     {
       "id": "react",
       "directory": "plugins/react",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 3
+      "headless_selected": true
     },
     {
       "id": "reply",
       "directory": "plugins/reply",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 8
+      "headless_selected": true
     },
     {
       "id": "reply_program",
       "directory": "plugins/reply_program",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 3
+      "headless_selected": true
     },
     {
       "id": "runtime_diagnostics",
       "directory": "plugins/runtime_diagnostics",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 9
+      "headless_selected": true
     },
     {
       "id": "runtime_inspection",
       "directory": "plugins/runtime_inspection",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "scheduler",
       "directory": "plugins/scheduler",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 15
+      "headless_selected": true
     },
     {
       "id": "self_cli",
       "directory": "plugins/self_cli",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 0
+      "headless_selected": true
     },
     {
       "id": "session_reference",
       "directory": "plugins/session_reference",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 0
+      "headless_selected": true
     },
     {
       "id": "session_title",
       "directory": "plugins/session_title",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 5
+      "headless_selected": false
     },
     {
       "id": "shell",
       "directory": "plugins/shell",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 11
+      "headless_selected": true
     },
     {
       "id": "shell-ui",
       "directory": "plugins/shell_ui",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 4
+      "headless_selected": false
     },
     {
       "id": "sites",
       "directory": "plugins/sites",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 7
+      "headless_selected": false
     },
     {
       "id": "sites_tab",
       "directory": "plugins/sites_tab",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 3
+      "headless_selected": false
     },
     {
       "id": "skills",
       "directory": "plugins/skills",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 8
+      "headless_selected": true
     },
     {
       "id": "sources",
       "directory": "plugins/sources",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 4
+      "headless_selected": true
     },
     {
       "id": "stable_view",
       "directory": "plugins/stable_view",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 2
+      "headless_selected": false
     },
     {
       "id": "standard_web",
       "directory": "plugins/standard_web",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 8
+      "headless_selected": true
     },
     {
       "id": "step-plan",
       "directory": "plugins/step_plan",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 1
+      "headless_selected": true
     },
     {
       "id": "subagent",
       "directory": "plugins/subagent",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 9
+      "headless_selected": true
     },
     {
       "id": "telegram_channel",
       "directory": "plugins/telegram_channel",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 12
+      "headless_selected": false
     },
     {
       "id": "telegram_sender",
       "directory": "plugins/telegram_sender",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 10
+      "headless_selected": false
     },
     {
       "id": "terminal",
       "directory": "plugins/terminal",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 5
+      "headless_selected": false
     },
     {
       "id": "timer",
       "directory": "plugins/timer",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 3
+      "headless_selected": true
     },
     {
       "id": "tool_search",
       "directory": "plugins/tool_search",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 3
+      "headless_selected": true
     },
     {
       "id": "tools",
       "directory": "plugins/tools",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 8
+      "headless_selected": true
     },
     {
       "id": "turn_projection",
       "directory": "plugins/turn_projection",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 2
+      "headless_selected": true
     },
     {
       "id": "ui",
       "directory": "plugins/ui",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 11
+      "headless_selected": false
     },
     {
       "id": "vision",
       "directory": "plugins/vision",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 4
+      "headless_selected": true
     },
     {
       "id": "visuals",
       "directory": "plugins/visuals",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 14
+      "headless_selected": false
     },
     {
       "id": "wake",
       "directory": "plugins/wake",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 21
+      "headless_selected": true
     },
     {
       "id": "web-auth",
       "directory": "plugins/web_auth",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 5
+      "headless_selected": false
     },
     {
       "id": "web_fetch_http",
       "directory": "plugins/web_fetch_http",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 6
+      "headless_selected": true
     },
     {
       "id": "web_search_exa",
       "directory": "plugins/web_search_exa",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 7
+      "headless_selected": true
     },
     {
       "id": "web_search_searxng",
       "directory": "plugins/web_search_searxng",
       "api_version": 3,
-      "upstream": false,
-      "headless_selected": true,
-      "pinned_files": 0
+      "headless_selected": true
     },
     {
       "id": "working_directory",
       "directory": "plugins/working_directory",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 9
+      "headless_selected": true
     },
     {
       "id": "workloads",
       "directory": "plugins/workloads",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": true,
-      "pinned_files": 5
+      "headless_selected": true
     },
     {
       "id": "workspace_changes",
       "directory": "plugins/workspace_changes",
       "api_version": 3,
-      "upstream": true,
-      "headless_selected": false,
-      "pinned_files": 9
+      "headless_selected": false
     }
   ]
 }

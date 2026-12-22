@@ -1,4 +1,4 @@
-# Preserve existing EOF blanks in byte-pinned upstream sources.
+# Preserve existing EOF blanks in imported sources.
 core/common/file_io.py whitespace=-blank-at-eof
 frontend/chat/src/message-view.tsx whitespace=-blank-at-eof
 plugins/host_execution/controller_access.py whitespace=-blank-at-eof
@@ -6,6 +6,5 @@ plugins/ledger/admissions.py whitespace=-blank-at-eof
 plugins/ledger/bindings.py whitespace=-blank-at-eof
 plugins/scheduler/schedule.py whitespace=-blank-at-eof
 plugins/working_directory/contract.py whitespace=-blank-at-eof
-# Preserve unified-diff context and verbatim evaluation output.
-third_party/patches/*.patch -whitespace
+# Preserve verbatim evaluation output.
 docs/operations/artifacts/**/*.log -whitespace

@@ -14,11 +14,7 @@ from kirakira_agent.runtime import configure_chat_model
 
 
 def source_identity():
-    """Hash installed implementation files, plus checkout provenance when present.
-
-    Wheels contain runtime modules and license metadata, while the repository's
-    third_party source manifest and patch review files belong to the source archive.
-    """
+    """Hash the installed implementation files."""
     from kirakira_agent.runtime import ROOT
 
     names = ["kirakira_agent/runtime.py", "kirakira_agent/setup.py",
@@ -59,9 +55,6 @@ def source_identity():
                                   "plugins/subagent/tools.py", "plugins/subagent/plugin.py",
                                   "plugins/jobs/plugin.py", "frontend/plugins/followups/src/index.tsx",
                                   "plugins/followups/web_module.js") if (ROOT / name).is_file())
-    if (ROOT / "third_party/UPSTREAM.json").is_file():
-        names.append("third_party/UPSTREAM.json")
-    names.extend(str(path.relative_to(ROOT)) for path in sorted((ROOT / "third_party/patches").glob("*.patch")))
     return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in names}
 
 

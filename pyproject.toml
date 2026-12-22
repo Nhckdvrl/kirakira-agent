@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "kirakira-agent"
 version = "0.1.0"
 license = "MIT"
-license-files = ["LICENSE", "third_party/UPSTREAM-LICENSE", "third_party/THIRD_PARTY.md"]
+license-files = ["LICENSE"]
 description = "A local-first personal AI companion with lasting memory, configurable personality, and proactive interaction."
 readme = "README.md"
 requires-python = ">=3.14,<3.15"

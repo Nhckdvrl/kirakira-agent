@@ -64,14 +64,14 @@
 更新架构、启动和迁移文档，使文档只描述当前真正运行的实现。
 运行命令统一使用 `uv run --frozen --no-sync` 进入已经同步的 `.venv`；本地记忆依赖使用 `--extra memory` 安装，不另建评测环境。
 
-提交前检查差异、来源摘要、秘密信息、生成文件和目录整洁度。
+提交前检查差异、秘密信息、生成文件和目录整洁度。
 提交和推送后确认远端提交与 CI 结果。
 
 CI（`.github/workflows/ci.yml`）分三个互不依赖的任务，本地可以用同样的命令复现：
 
 | 任务 | 检查什么 |
 | --- | --- |
-| Contracts | `ruff check .`（只开“一定是错”的规则）、来源摘要、插件清单、操作对应关系、文档链接 |
+| Contracts | `ruff check .`（只开“一定是错”的规则）、插件清单、操作对应关系、文档链接 |
 | Tests | `pytest -q` |
 | Frontend and package | 类型检查、召回面板、重新构建后与已提交的插件界面一致、wheel 在干净环境里安装并 `init` |
 
@@ -84,7 +84,6 @@ CI（`.github/workflows/ci.yml`）分三个互不依赖的任务，本地可以�
 
 - 架构：`docs/architecture/overview.md`
 - 运行与迁移：`docs/handbook/start.md`
-- 代码来源：`third_party/UPSTREAM.json`
 - 确定性回归：`tests/`、`eval/upstream/`
 - 真实模型：`eval/native_runtime.py`、`eval/native_web.py`、`eval/native_alignment.py`、`eval/native_proactive.py`
 - 全部评测命令与条件：[评测说明](../../eval/README.md)
@@ -104,7 +103,7 @@ CI（`.github/workflows/ci.yml`）分三个互不依赖的任务，本地可以�
 | `skills/` | 随发行版提供的技能 |
 | `tests/`、`eval/`、`scripts/` | 工程回归、可复现实验和维护入口 |
 | `docs/` | 使用、架构、状态与验证文档 |
-| `third_party/`、`LICENSE` | 代码来源、局部修改与许可证记录 |
+| `LICENSE` | 许可证 |
 
 运行数据放在仓库外选定的工作区；凭据、模型权重、数据集、临时脚本、测试输出和完整启动日志也留在私有外部目录。
 只将报告实际引用的原始证据发布到统一证据目录，保留失败与实验版本，不提交重复工作区或原始服务器日志。

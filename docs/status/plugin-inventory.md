@@ -2,84 +2,84 @@
 
 此表记录随发行版提供的组件和默认选择；外部提供方需要独立配置与验证。
 
-| 插件 | 组件类型 | headless 选择 |
-| --- | --- | --- |
-| akasha | 运行组件 | 是 |
-| akashic_clients | 运行组件 | 可选 |
-| akashic_sender | 运行组件 | 是 |
-| assets | 运行组件 | 是 |
-| channels | 运行组件 | 是 |
-| codex | 运行组件 | 可选 |
-| commands | 运行组件 | 是 |
-| compaction | 运行组件 | 是 |
-| computer | 运行组件 | 可选 |
-| content | 运行组件 | 是 |
-| content_view | 运行组件 | 可选 |
-| context | 运行组件 | 是 |
-| conversation | 运行组件 | 是 |
-| conversation-ui | 运行组件 | 可选 |
-| delivery | 运行组件 | 是 |
-| delivery_policy | 运行组件 | 是 |
-| drift | 运行组件 | 是 |
-| event-ingress | 发行扩展 | 是 |
-| eventmail | 运行组件 | 是 |
-| files | 运行组件 | 是 |
-| followups | 发行扩展 | 是 |
-| gateway | 运行组件 | 是 |
-| gemini | 运行组件 | 可选 |
-| goal | 发行扩展 | 可选 |
-| host_execution | 运行组件 | 是 |
-| jobs | 运行组件 | 是 |
-| ledger | 运行组件 | 是 |
-| ledger_invariants | 运行组件 | 是 |
-| local-embedding | 发行扩展 | 是 |
-| managed_processes | 运行组件 | 是 |
-| markdown_memory | 运行组件 | 是 |
-| mcp | 运行组件 | 是 |
-| message_push | 运行组件 | 是 |
-| models | 运行组件 | 是 |
-| onboarding | 运行组件 | 可选 |
-| openai-compatible | 运行组件 | 是 |
-| opencode-go | 运行组件 | 可选 |
-| operations | 发行扩展 | 是 |
-| plugin_update | 运行组件 | 是 |
-| programmatic | 运行组件 | 是 |
-| projects | 运行组件 | 是 |
-| prompt | 运行组件 | 是 |
-| react | 运行组件 | 是 |
-| reply | 运行组件 | 是 |
-| reply_program | 运行组件 | 是 |
-| runtime_diagnostics | 运行组件 | 是 |
-| runtime_inspection | 运行组件 | 是 |
-| scheduler | 运行组件 | 是 |
-| self_cli | 发行扩展 | 是 |
-| session_reference | 发行扩展 | 是 |
-| session_title | 运行组件 | 可选 |
-| shell | 运行组件 | 是 |
-| shell-ui | 运行组件 | 可选 |
-| sites | 运行组件 | 可选 |
-| sites_tab | 运行组件 | 可选 |
-| skills | 运行组件 | 是 |
-| sources | 运行组件 | 是 |
-| stable_view | 运行组件 | 可选 |
-| standard_web | 运行组件 | 是 |
-| step-plan | 发行扩展 | 是 |
-| subagent | 运行组件 | 是 |
-| telegram_channel | 运行组件 | 可选 |
-| telegram_sender | 运行组件 | 可选 |
-| terminal | 运行组件 | 可选 |
-| timer | 运行组件 | 是 |
-| tool_search | 运行组件 | 是 |
-| tools | 运行组件 | 是 |
-| turn_projection | 运行组件 | 是 |
-| ui | 运行组件 | 可选 |
-| vision | 运行组件 | 是 |
-| visuals | 运行组件 | 可选 |
-| wake | 运行组件 | 是 |
-| web-auth | 运行组件 | 可选 |
-| web_fetch_http | 运行组件 | 是 |
-| web_search_exa | 运行组件 | 是 |
-| web_search_searxng | 发行扩展 | 是 |
-| working_directory | 运行组件 | 是 |
-| workloads | 运行组件 | 是 |
-| workspace_changes | 运行组件 | 可选 |
+| 插件 | headless 选择 |
+| --- | --- |
+| akasha | 是 |
+| akashic_clients | 可选 |
+| akashic_sender | 是 |
+| assets | 是 |
+| channels | 是 |
+| codex | 可选 |
+| commands | 是 |
+| compaction | 是 |
+| computer | 可选 |
+| content | 是 |
+| content_view | 可选 |
+| context | 是 |
+| conversation | 是 |
+| conversation-ui | 可选 |
+| delivery | 是 |
+| delivery_policy | 是 |
+| drift | 是 |
+| event-ingress | 是 |
+| eventmail | 是 |
+| files | 是 |
+| followups | 是 |
+| gateway | 是 |
+| gemini | 可选 |
+| goal | 可选 |
+| host_execution | 是 |
+| jobs | 是 |
+| ledger | 是 |
+| ledger_invariants | 是 |
+| local-embedding | 是 |
+| managed_processes | 是 |
+| markdown_memory | 是 |
+| mcp | 是 |
+| message_push | 是 |
+| models | 是 |
+| onboarding | 可选 |
+| openai-compatible | 是 |
+| opencode-go | 可选 |
+| operations | 是 |
+| plugin_update | 是 |
+| programmatic | 是 |
+| projects | 是 |
+| prompt | 是 |
+| react | 是 |
+| reply | 是 |
+| reply_program | 是 |
+| runtime_diagnostics | 是 |
+| runtime_inspection | 是 |
+| scheduler | 是 |
+| self_cli | 是 |
+| session_reference | 是 |
+| session_title | 可选 |
+| shell | 是 |
+| shell-ui | 可选 |
+| sites | 可选 |
+| sites_tab | 可选 |
+| skills | 是 |
+| sources | 是 |
+| stable_view | 可选 |
+| standard_web | 是 |
+| step-plan | 是 |
+| subagent | 是 |
+| telegram_channel | 可选 |
+| telegram_sender | 可选 |
+| terminal | 可选 |
+| timer | 是 |
+| tool_search | 是 |
+| tools | 是 |
+| turn_projection | 是 |
+| ui | 可选 |
+| vision | 是 |
+| visuals | 可选 |
+| wake | 是 |
+| web-auth | 可选 |
+| web_fetch_http | 是 |
+| web_search_exa | 是 |
+| web_search_searxng | 是 |
+| working_directory | 是 |
+| workloads | 是 |
+| workspace_changes | 可选 |
