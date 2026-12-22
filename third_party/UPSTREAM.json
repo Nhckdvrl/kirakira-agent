@@ -1943,13 +1943,13 @@
     "plugins/subagent/plugin.py": {
       "patch": "third_party/patches/personal-assistant-experience.patch",
       "reason": "Personal conversation continuity, reusable WebSocket sessions, scoped source expansion, bounded background reads, and selecting the persistent-goal component.",
-      "sha256": "437840be8ced77a3ccec79ef8c54d4e2df2053105c98eea9f4d21ad367a4c6c3",
+      "sha256": "9c8bb8e82de1149877bce84d30cf9d71d5c9430e99d7803629d4cbbb0018a848",
       "patch_sha256": "cf5ee8d9aa21e84910d420e963c9e658479fad66924f6fc4202bfed260a80380"
     },
     "plugins/subagent/runtime.py": {
       "patch": "third_party/patches/personal-assistant-experience.patch",
       "reason": "Personal conversation continuity, reusable WebSocket sessions, scoped source expansion, bounded background reads, and selecting the persistent-goal component.",
-      "sha256": "7cee5bad2ffabb9a6440c23cecb46292b965783731e4a6defbba6e634012cc86",
+      "sha256": "0f0ba89139eed854c4ce96a4d2a8b13ab873e189341a90c5a234c8ba05cfc4b6",
       "patch_sha256": "cf5ee8d9aa21e84910d420e963c9e658479fad66924f6fc4202bfed260a80380"
     },
     "plugins/subagent/tools.py": {
