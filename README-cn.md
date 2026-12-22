@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/Nhckdvrl/kirakira-agent/stargazers"><img src="https://img.shields.io/github/stars/Nhckdvrl/kirakira-agent?style=flat&color=f29ab2" alt="GitHub Stars"></a>
+  <a href="https://github.com/Nhckdvrl/kirakira-agent/actions/workflows/ci.yml"><img src="https://github.com/Nhckdvrl/kirakira-agent/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/Nhckdvrl/kirakira-agent?color=738bd7" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Python-3.14.6-64a8df" alt="Python 3.14.6">
   <img src="https://img.shields.io/badge/runtime-local--first-f2b84b" alt="Local-first runtime">

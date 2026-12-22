@@ -90,6 +90,19 @@ cache_dir = ".cache/pytest"
 [tool.ruff]
 cache-dir = ".cache/ruff"
 
+# Only rules that point at a definite defect. Most of the tree is upstream code
+# pinned by digest, so a style rule would mean either editing pinned files or
+# ignoring almost everything.
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F502", "F601", "F602", "F811", "B006", "B012", "PLE"]
+
+[tool.ruff.lint.per-file-ignores]
+# Pinned upstream files: duplicate imports, and an `except ... as error` name used
+# by a closure that is awaited inside the same handler.
+"kirakira_agent/_upstream_main.py" = ["F811"]
+"plugins/host_execution/bridge/server.py" = ["F811"]
+"plugins/sources/session.py" = ["F821"]
+
 [project.optional-dependencies]
 # numba 让 Residual Push 走编译内核：固定 150 轮下检索均值 35.63 ms → 12.73 ms，
 # 代价是峰值约 +27 MiB 与每进程一次编译。缺少它时按 ImportError 退回解释器循环，结果相同。

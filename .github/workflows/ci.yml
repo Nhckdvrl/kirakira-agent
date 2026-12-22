@@ -1,0 +1,123 @@
+name: CI
+
+# Three independent jobs, so one failure does not hide the others, and one
+# aggregate job ("ci") to point branch protection at. Paid or provider-backed
+# evaluations are explicit local commands and never run here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # A newer push replaces a pull request's running check; every commit on main
+  # keeps its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  contracts:
+    name: Contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - run: uv sync --frozen --extra providers --extra memory
+      # Each check reports on its own: a stale digest should not hide a broken link.
+      - name: Lint for definite defects
+        run: uv run --frozen --no-sync ruff check --output-format github .
+      - name: Upstream digests
+        if: ${{ !cancelled() }}
+        run: uv run --frozen --no-sync python -m scripts.check_upstream_kernel
+      - name: Plugin inventory
+        if: ${{ !cancelled() }}
+        run: uv run --frozen --no-sync python -m scripts.check_feature_alignment
+      - name: User and agent operation parity
+        if: ${{ !cancelled() }}
+        run: uv run --frozen --no-sync python -m scripts.check_operation_parity
+      - name: Documentation links
+        if: ${{ !cancelled() }}
+        run: uv run --frozen --no-sync python -m scripts.check_docs
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - run: uv sync --frozen --extra providers --extra memory
+      - run: uv run --frozen --no-sync pytest -q --durations=10
+
+  package:
+    name: Frontend and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.16.0'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run check:recall-panel
+      - run: npm run build
+      # The plugin web modules are committed, so a source edit without a rebuild
+      # would ship the old interface.
+      - name: Committed web modules match their sources
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff --stat
+            echo "::error::Built files differ from the committed ones. Run 'npm run build' and commit the result."
+            exit 1
+          fi
+      - run: uv build
+      # Installed away from the checkout, so a file missing from the wheel or an
+      # undeclared dependency cannot be covered by the source tree.
+      - name: Install the wheel in a clean environment and use it
+        run: |
+          uv venv --python "$(cat .python-version)" "$RUNNER_TEMP/clean"
+          uv pip install --python "$RUNNER_TEMP/clean/bin/python" dist/*.whl
+          cd "$RUNNER_TEMP"
+          clean/bin/kirakira-agent --help
+          clean/bin/kirakira-agent init --workspace "$RUNNER_TEMP/workspace"
+
+  ci:
+    name: ci
+    if: ${{ always() }}
+    needs: [contracts, tests, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # A skipped or cancelled job is not a pass.
+      - name: Every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
