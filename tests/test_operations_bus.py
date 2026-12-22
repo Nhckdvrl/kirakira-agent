@@ -361,9 +361,9 @@ def test_the_parity_gate_holds_and_its_backlog_only_shrinks():
     done = subprocess.run([sys.executable, "scripts/check_operation_parity.py"],
                           capture_output=True, text=True)
     assert done.returncode == 0, done.stdout + done.stderr
-    # Both classes of user entry are collected; a gate blind to slash commands
+    # All three classes of user entry are collected; a gate blind to slash commands
     # would have called the surface fully triaged while five were unexamined.
-    assert "slash" in done.stdout, done.stdout
+    assert "slash" in done.stdout and "ws" in done.stdout, done.stdout
 
     import json
     from pathlib import Path
@@ -384,9 +384,48 @@ def test_the_parity_gate_holds_and_its_backlog_only_shrinks():
     # The backlog only shrinks. If this number goes up, a UI entry was added
     # without an agent-callable path and recorded instead of mirrored -- which is
     # allowed, but it should be a deliberate edit to this line.
-    assert len(backlog) <= 13, f"backlog grew to {len(backlog)}"
-    # Every entry has to say why, so the backlog cannot hide a silent decision.
-    assert all(str(reason).strip() for reason in backlog.values()), backlog
+    assert len(backlog) <= 20, f"backlog grew to {len(backlog)}"
+    # Every entry carries a kind from the fixed vocabulary and a reason, so the
+    # backlog cannot hide a silent decision behind a bare list.
+    sys.path.insert(0, "scripts")
+    from check_operation_parity import KINDS
+
+    for name, row in backlog.items():
+        assert row["kind"] in KINDS, (name, row)
+        assert str(row["reason"]).strip(), name
+    # The headline number is not the backlog size but how much of it is actually
+    # undone: everything else is a recorded decision. If this rises, real
+    # alignment work appeared and should be visible in a diff of this line.
+    pending = [name for name, row in backlog.items() if row["kind"] == "pending"]
+    assert pending == [
+        "ws:akashic_clients/message.send", "ws:akashic_clients/message.steer",
+        "ws:akashic_clients/message.steer.withdraw", "ws:akashic_clients/session.create",
+    ], pending
+
+
+def test_the_parity_gate_rejects_a_backlog_line_whose_entry_is_gone(tmp_path, monkeypatch, capsys):
+    """A removed UI entry must take its backlog line with it, or the count lies."""
+    import json
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, "scripts")
+    import check_operation_parity as gate
+
+    manifest = json.loads(gate.MANIFEST.read_text(encoding="utf-8"))
+    manifest["unmirrored"]["ui:projects/project.gone"] = {"kind": "pending", "reason": "x"}
+    altered = tmp_path / "manifest.json"
+    altered.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(gate, "ROOT", Path(tmp_path))
+    monkeypatch.setattr(gate, "MANIFEST", altered)
+    real_entries = {name: "" for name in manifest["unmirrored"] if not name.endswith(".gone")}
+    monkeypatch.setattr(gate, "ui_entries", lambda: real_entries)
+    monkeypatch.setattr(gate, "slash_commands", dict)
+    monkeypatch.setattr(gate, "ws_frames", dict)
+    monkeypatch.setattr(gate, "declared_mirrors", dict)
+    monkeypatch.setattr(sys, "argv", ["check_operation_parity"])
+    assert gate.main() == 1
+    assert "ui:projects/project.gone" in capsys.readouterr().err
 
 
 def test_a_mirror_claim_cannot_point_at_another_plugins_entry():

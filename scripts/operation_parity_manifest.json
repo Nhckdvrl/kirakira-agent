@@ -1,18 +1,85 @@
 {
-  "comment": "UI entries with no agent-callable operation, each with the reason. This set may only shrink: mirror an entry and delete its line. A new unmirrored entry fails scripts/check_operation_parity.py until it is mirrored or recorded here, and the reason may not be empty.",
+  "comment": "User entries with no agent-callable operation, each with a kind and a reason. This set may only shrink: mirror an entry and delete its line. A new unmirrored entry fails scripts/check_operation_parity.py until it is mirrored or recorded here, and the reason may not be empty.",
   "unmirrored": {
-    "slash:abandon": "用户侧控制指令：放弃当前会话未完成的工作。它存在的意义就是用户收回控制权，Agent 自己调用等于自己决定放弃用户交办的工作。上游把它镜像成 session_abandon 是为了跨会话操作（对另一个会话用），那条路径依赖尚未移植的 SessionOperations。",
-    "slash:akasha_reindex": "运维指令：重建记忆索引，是一次重活且会暂停学习。需要用户明确同意，总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。",
-    "slash:goal": "用户侧指令：设定会话目标。目标是用户对 Agent 的约束，Agent 自己设定会绕过这层约束；它读取目标走既有的上下文材料，不需要写入口。",
-    "slash:new": "用户侧控制指令：开一段新上下文。Agent 自己决定何时压缩/重开上下文由 compaction 插件按策略做，不经这条用户入口。",
-    "slash:stable": "用户侧视图开关：切换稳定视图。纯界面状态，不改领域数据，Agent 没有可做的事。",
-    "ui:akasha/recall.turn": "界面投影：按已渲染的轮次取召回卡片。Agent 访问记忆走 recall_memory 与 read_memory_source，且那条路径带回执准入；再镜像一个按 turn 取的渲染投影不增加能力。",
-    "ui:akasha/scope.policy.set": "写操作：改的是记忆准入边界，需要用户明确同意，不是补一份回执就够。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。",
-    "ui:jobs/job.stop": "写操作：中断的是用户交办的工作，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。",
-    "ui:projects/directory.browse": "能力重复：Agent 浏览目录走 FILES 与 working_directory 的既有工具，不需要经项目界面这条路由。",
-    "ui:projects/project.archive": "写操作：改变项目可见性，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。",
-    "ui:projects/project.bind_directory": "写操作：改变后续会话的工作目录，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。",
-    "ui:projects/project.create": "写操作：新增会话维度取值，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。",
-    "ui:workspace_changes/turn.message": "界面投影：按 message_id 取改动摘要，用于答案下方展示。Agent 自己就是产生这些改动的一方，不需要读回展示用的摘要。"
+    "slash:abandon": {
+      "kind": "user_only",
+      "reason": "用户侧控制指令：放弃当前会话未完成的工作。它存在的意义就是用户收回控制权，Agent 自己调用等于自己决定放弃用户交办的工作。上游把它镜像成 session_abandon 是为了跨会话操作（对另一个会话用），那条路径依赖尚未移植的 SessionOperations。"
+    },
+    "slash:akasha_reindex": {
+      "kind": "needs_consent",
+      "reason": "运维指令：重建记忆索引，是一次重活且会暂停学习。需要用户明确同意，总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。"
+    },
+    "slash:goal": {
+      "kind": "user_only",
+      "reason": "用户侧指令：设定会话目标。目标是用户对 Agent 的约束，Agent 自己设定会绕过这层约束；它读取目标走既有的上下文材料，不需要写入口。"
+    },
+    "slash:new": {
+      "kind": "user_only",
+      "reason": "用户侧控制指令：开一段新上下文。Agent 自己决定何时压缩/重开上下文由 compaction 插件按策略做，不经这条用户入口。"
+    },
+    "slash:stable": {
+      "kind": "view_only",
+      "reason": "用户侧视图开关：切换稳定视图。纯界面状态，不改领域数据，Agent 没有可做的事。"
+    },
+    "ui:akasha/recall.turn": {
+      "kind": "view_only",
+      "reason": "界面投影：按已渲染的轮次取召回卡片。Agent 访问记忆走 recall_memory 与 read_memory_source，且那条路径带回执准入；再镜像一个按 turn 取的渲染投影不增加能力。"
+    },
+    "ui:akasha/scope.policy.set": {
+      "kind": "needs_consent",
+      "reason": "写操作：改的是记忆准入边界，需要用户明确同意，不是补一份回执就够。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。"
+    },
+    "ui:jobs/job.stop": {
+      "kind": "needs_consent",
+      "reason": "写操作：中断的是用户交办的工作，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。"
+    },
+    "ui:projects/directory.browse": {
+      "kind": "duplicate",
+      "reason": "能力重复：Agent 浏览目录走 FILES 与 working_directory 的既有工具，不需要经项目界面这条路由。"
+    },
+    "ui:projects/project.archive": {
+      "kind": "needs_consent",
+      "reason": "写操作：改变项目可见性，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。"
+    },
+    "ui:projects/project.bind_directory": {
+      "kind": "needs_consent",
+      "reason": "写操作：改变后续会话的工作目录，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。"
+    },
+    "ui:projects/project.create": {
+      "kind": "needs_consent",
+      "reason": "写操作：新增会话维度取值，需要用户明确同意。总线的 OperationProof 只保证可追溯与不重复执行，不代表已授权。"
+    },
+    "ui:workspace_changes/turn.message": {
+      "kind": "view_only",
+      "reason": "界面投影：按 message_id 取改动摘要，用于答案下方展示。Agent 自己就是产生这些改动的一方，不需要读回展示用的摘要。"
+    },
+    "ws:akashic_clients/message.send": {
+      "kind": "pending",
+      "reason": "未移植：Agent 给别的会话发消息对应上游 session_send，依赖 SessionOperations。移植时以 Agent 自己的身份发，不复用这个冒充用户的入口。"
+    },
+    "ws:akashic_clients/message.steer": {
+      "kind": "pending",
+      "reason": "向用户正在进行的回复插话。Agent 对自己派出的子任务插话已有 subagent_send；对用户会话插话属于上游 session_steer，依赖未移植的 SessionOperations。"
+    },
+    "ws:akashic_clients/message.steer.withdraw": {
+      "kind": "pending",
+      "reason": "撤回尚未写入的插话，与上一条同属 session_steer 那套，依赖未移植的 SessionOperations。"
+    },
+    "ws:akashic_clients/ping": {
+      "kind": "transport",
+      "reason": "websocket 保活帧，没有领域语义。"
+    },
+    "ws:akashic_clients/session.attach": {
+      "kind": "transport",
+      "reason": "客户端把一个 websocket 连接挂到已有会话上，是连接管理而非领域动作；Agent 没有 websocket 连接。"
+    },
+    "ws:akashic_clients/session.create": {
+      "kind": "pending",
+      "reason": "Agent 开正式会话正是上游 conversation.session_open 镜像的入口。前置两件都已查清：SessionPorts 缺 open_automated，以及 SessionOperations 全套 399 行尚未移植。"
+    },
+    "ws:akashic_clients/session.follow": {
+      "kind": "transport",
+      "reason": "订阅会话消息流供界面增量渲染；Agent 读会话走账本，不需要订阅推送。"
+    }
   }
 }

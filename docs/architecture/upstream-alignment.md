@@ -27,9 +27,7 @@ python3 scripts/diff_upstream_tools.py <upstream-core> <upstream-extra>
 
 | 工具 | 在哪 | 判断 |
 | --- | --- | --- |
-| `subagent_send` | extra / subagent | **已补齐**（见下） |
-| ~~`session-handoff`~~ | core / conversation | **不是工具**：它是一条上下文材料（`MATERIALS_V4`），数据来自 `SessionOperations`，而那整套挂在上游的 Operation Bus（`OPERATIONS_V1`）上。单独做一个"交接材料"而没有交接机制，等于一条永远不触发的提醒。归入 Operation Bus 一并评估 |
-| `self` | core / self_cli | 上游新架构（Operation Bus），不属于"基本功能"，单独评估 |
+| ~~`session-handoff`~~ | core / conversation | **不是工具**：它是一条上下文材料（`MATERIALS_V4`），数据来自 `SessionOperations`，而那整套挂在上游的 Operation Bus（`OPERATIONS_V1`）上。单独做一个"交接材料"而没有交接机制，等于一条永远不触发的提醒。依赖尚未移植的 `SessionOperations` |
 | `codemode` | core / codemode | 单独评估 |
 | `fetch_messages` | extra / akasha | **不是缺口**：我们有 `read_memory_source` / `search_memory_source`，且准入更严（按回执而非按范围），见 [fork 对比](fork-vs-upstream.md) |
 | `watch` | extra / watch | **刻意不跟**：上游用它取代 Wake（ADR 0149），我们保留 Wake + followups |
@@ -73,6 +71,14 @@ python3 scripts/diff_upstream_tools.py <upstream-core> <upstream-extra>
 - `_drain_steers` 把排队文本写成子会话的 `Input`（`author="parent"`，同一个账本），并把 `task.boundary_hint` 推到最新一条。写进账本才算送达，所以插话和子任务自己的消息一样能被 `subagent_read` 读到、回源核对。
 - `steer_before_step` 交给 `REPLY_EXECUTE` 的 `before_step`。
 - `_drain_or_finish` 在锁里二选一：还有插话就接着跑，没有就结算。**用户取消优先**，取消之后排队的插话一律丢弃。
+
+**首版有三个缺陷，2026-12-22 修复**，回归在 `tests/test_subagent_steer.py`：准入守卫固定了起始
+边界，运行中的插话会把子任务取消；后台任务跑完、等待回传时仍答 `queued`，消息没有人读；续跑后
+第二次失败或取消撞上固定的控制消息 id，任务无法结算。首版只用替身测过，没有接上真实的来源检查，
+所以当时的回归没有发现。
+
+**仍有的限制**：排队的插话在写进账本之前只在内存里，进程在那之前重启就会丢；续跑的结果不会主动
+回传，要用 `spawn_manage` 读取。
 
 **还改了终态判定**，这是让"已结束的子任务能被重开"成立的关键。`_terminal` 原来取"最后一条终态"，现在反向扫描、**遇到同来源的 `Input` 就停**：父 Agent 的消息写在上一条 `Output` 之后，于是这一轮重新变成未结束，程序接着跑，`inspect` 也把它报成 pending 而不是 completed。没有插话时与原逻辑完全一致——子会话里在终态之后本来不会再出现同来源的 `Input`，既有的 522 项回归全部通过正是这一点的证据。
 
@@ -150,7 +156,7 @@ operation 用 `mirrors` 声明它镜像的正是上面那个界面入口。
 
 ### 一对一门禁
 
-`scripts/check_operation_parity.py` 读插件源码，守两条规则：
+`scripts/check_operation_parity.py` 读插件源码，守四条规则：
 
 1. **声明的镜像必须真实存在**——某个 operation 说它镜像 `ui:x/y`，而没有界面提供
    `y`，就失败。否则 `mirrors` 会退化成注释，而这条门禁存在的意义恰恰是防这个。
@@ -165,13 +171,14 @@ operation 用 `mirrors` 声明它镜像的正是上面那个界面入口。
 这个"是两种不同的状态，一个裸列表分不出来——而分不出来的待办迟早变成"总有一天全镜像"
 的隐含承诺。
 
-当前状态：**15 个界面入口，6 个已镜像，9 个在待办且都有理由**。待办一开始就长是故意的——
+当前状态：**27 个用户入口（15 界面、5 斜杠命令、7 websocket 帧），7 个已镜像，20 个在待办且都有
+类别和理由**。其中 4 个是 `pending`（真的还没做），其余是记下来的判断。待办一开始就长是故意的——
 第一天就要求全量对齐的门禁只能被关掉，而关掉的门禁什么都不检查。
 
 突变五向验证，且**核对了退出码**（不是只看输出）：镜像一个不存在的入口、去掉 `mirrors`、
 把已镜像的入口留在待办里、指向别的插件的入口、把某项理由清空，五种都 exit 1，干净时 exit 0。
 
-### 已镜像的六个纵切
+### 已镜像的七个纵切
 
 | 界面入口 | Agent 入口 | 同一个领域方法 |
 | --- | --- | --- |
@@ -181,17 +188,18 @@ operation 用 `mirrors` 声明它镜像的正是上面那个界面入口。
 | `ui:projects/project.list` | `self ["project","list"]` | `Projects.list` |
 | `ui:projects/project.directory` | `self ["project","directory"]` | `Projects.directory` |
 | `ui:host_execution/bridge.state` | `self ["host","bridge"]` | `HostBridgeStatus.snapshot` |
+| `ui:projects/project.rename` | `self ["project","rename"]` | `Projects.rename`（唯一的写操作） |
 
-六个都**直接调领域方法，而不是去调界面那条 query**，所以无界面的 headless profile 也
+七个都**直接调领域方法，而不是去调界面那条 query**，所以无界面的 headless profile 也
 能用；`mirrors` 负责记录对应关系，由门禁核对。
 
-### 剩下 9 项为什么不镜像
+### 剩下 8 个界面入口为什么不镜像
 
 **不是"还没做完"，是三类不同的判断**，逐项写在 `scripts/operation_parity_manifest.json`：
 
 | 类别 | 项 | 理由 |
 | --- | --- | --- |
-| 写操作，待授权设计 | `scope.policy.set`、`job.stop`、`project.create` / `rename` / `archive` / `bind_directory` | 分别改记忆准入边界、用户交办的任务、会话维度与目录绑定。让 Agent 自助改需要单独设计，不随只读镜像放开 |
+| 写操作，待授权设计 | `scope.policy.set`、`job.stop`、`project.create` / `archive` / `bind_directory` | 分别改记忆准入边界、用户交办的任务、会话维度与目录绑定。让 Agent 自助改需要单独设计，不随只读镜像放开 |
 | 界面投影，不是能力缺口 | `akasha/recall.turn`、`workspace_changes/turn.message` | 前者按已渲染轮次取召回卡片，而 Agent 访问记忆走 `recall_memory` / `read_memory_source` 且带回执准入；后者是答案下方的改动摘要，Agent 本来就是产生这些改动的一方 |
 | 能力重复 | `projects/directory.browse` | Agent 浏览目录走 FILES 与 working_directory 的既有工具 |
 
@@ -202,20 +210,22 @@ operation 用 `mirrors` 声明它镜像的正是上面那个界面入口。
 
 斜杠命令和界面按钮一样是用户入口：如果 Agent 到不了同一个动作，那正是这条门禁要查的
 不对称。但第一版只采集 `register_plugin_ui` 的查询方法，**5 条斜杠命令完全没进视野**，
-于是"界面入口已全部分类"这句话当时是假的。现在两类都采集：
+于是"界面入口已全部分类"这句话当时是假的。现在三类都采集：
 
 | 类别 | 命名 | 数量 |
 | --- | --- | ---: |
 | 插件界面查询 | `ui:<插件>/<method>` | 15 |
 | 斜杠命令 | `slash:<名字>` | 5 |
+| websocket 帧 | `ws:<插件>/<frame>` | 7 |
 
 5 条斜杠命令逐条给了理由，而且多数不是"还没排到"：`abandon` / `new` / `goal` 都是**用户
 收回控制权的指令**（Agent 自己调用等于自己决定放弃用户交办的工作、或自己改掉约束自己的
 目标），`stable` 是纯界面状态，`akasha_reindex` 是需要用户同意的运维重活。
 
-**上游还有第三类 `ws:`**（websocket 客户端面），它的 session 操作就镜像在那上面。本门禁
-还不采集这一类——所以任何 mirror 指向 `ws:` 的移植都要先补采集，否则那条声明会悄悄违反
-规则 1。写在这里，而不是等移植时再发现。
+**`ws:` 是上游 session 操作镜像的那一面**，所以采集它是移植 `SessionOperations` 的前置。
+7 个帧里 3 个是连接管理（`transport`），另外 4 个（`message.send`、`message.steer`、
+`message.steer.withdraw`、`session.create`）都是 `pending`：等的是同一套 `SessionOperations`。
+上游还采集 `http:` 和 `gateway:`，本门禁没有。
 
 ## 写操作：Agent 发起时的两条额外规则
 
@@ -231,6 +241,10 @@ operation 用 `mirrors` 声明它镜像的正是上面那个界面入口。
 2. **结果里由总线补一片 `OperationProof`**（operation_id / actor / request_id /
    session_id / args，frozen）。它随结果进入账本，和 `akasha.source` 的 `SourceProof`
    走同一条路——**不依赖各个 handler 记得写，因为靠约定的审计记录等于没有**。
+
+**首版的回执其实写不进账本，2026-12-22 修复。** `operation.proof` 没有登记内容校验器，而账本
+拒收未登记的类型：Agent 改名会先生效，随后写结果时抛 `PermissionError`，那一轮没有结果。现在由
+`operations` 插件登记校验器，`tests/test_operation_proof_ledger.py` 用真实插件组合跑完整一轮。
 
 **必须把这件事说准：回执证明的是"可追溯"，不是"已授权"。** 它让一次写改得清楚、查得到、
 不会重复执行；它不代表用户同意过。所以需要用户同意的写操作仍然留在待办里，理由写的是
