@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Workflow actions are pinned to a commit, so something has to move the pins.
+  # Python and npm versions follow upstream's and are updated with it, not here.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

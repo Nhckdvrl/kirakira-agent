@@ -2,6 +2,11 @@
 
 本 fork 锁在上游 `e4ba3e29`（2026-10-21），上游 HEAD 是 `08441729`（2026-11-27），中间 **562 个提交**。这一页只做一件事：把"差哪些功能"写成可核对的清单，而不是凭印象说落后。
 
+**本页的逐项判断截至 2026-11-27。** 2026-12-22 重测：上游 HEAD `96dd5dce`，落后 **664 个提交**，工具差
+16 项。新出现的 `feed_script`、`phone_pipeline`、`watch_loop`、`watch_sessions` 还没有逐项判断，原来的
+`watch` 已经没有了。最新数字看每周运行的
+[Upstream drift](https://github.com/Nhckdvrl/kirakira-agent/actions/workflows/upstream-drift.yml)。
+
 ## 怎么量的
 
 功能的单位取**模型可调用的工具名**——对一个 agent 来说，这是最接近"能做什么"的东西。三棵树各自做 AST 扫描，取 `catalog.register(name=...)`：

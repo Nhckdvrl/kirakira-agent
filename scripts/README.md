@@ -2,7 +2,10 @@
 
 - `check_upstream_kernel.py`：校验 `third_party/` 中的完整来源摘要及明确记录的补丁。
 - `check_feature_alignment.py`：核对运行组件清单和默认发行选择。
+- `check_operation_parity.py`：核对用户入口与 Agent 可调用操作的对应关系。
 - `check_docs.py`：核对维护文档的本地引用。
+- `diff_upstream_tools.py`：比较本项目与上游的模型可调用工具。
+- `upstream_drift_report.sh`：汇总落后提交数、工具差和补丁记录，由每周的 Upstream drift 工作流运行。
 - `migrate_legacy_workspace.py`：只读旧库，生成独立的新工作区。
 - `message_wake_scenario.py`：真实 SQLite 的类型订阅、并发提交、回滚和重开。
 - `scheduler_tools_scenario.py`：确定性模型对端上的原生调度集成验收。
