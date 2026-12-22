@@ -98,12 +98,6 @@ npm run typecheck
 
 完整的检查步骤见[开发流程](docs/engineering/development-workflow.md)。
 
-## 致谢
-
-Kirakira 基于 [akashic-agent](https://github.com/kachofugetsu09/akashic-agent) 开发，运行时、插件系统和
-核心记忆设计都来自它。我们改了什么见[与上游的区别](docs/architecture/fork-vs-upstream.md)，
-其他来源见[第三方声明](third_party/THIRD_PARTY.md)。
-
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE)，另见[第三方声明](third_party/THIRD_PARTY.md)。

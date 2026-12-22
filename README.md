@@ -104,12 +104,6 @@ npm run typecheck
 
 See the [development workflow](docs/engineering/development-workflow.md) for the full set of checks.
 
-## Acknowledgements
-
-Kirakira is built on [akashic-agent](https://github.com/kachofugetsu09/akashic-agent), which provides
-the runtime, the plugin system and the core memory design. [What this fork changes](docs/architecture/fork-vs-upstream.md)
-lists the differences, and [third-party notices](third_party/THIRD_PARTY.md) covers the rest.
-
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). See also the [third-party notices](third_party/THIRD_PARTY.md).
