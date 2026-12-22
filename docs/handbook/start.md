@@ -25,15 +25,16 @@ NFS 上实际发生的 WAL 解锁停顿及部署边界见[使用体验报告](..
 
 ```sh
 uv run --frozen --no-sync kirakira-agent init --workspace "$HOME/.kirakira/workspace" --profile web
-uv run --frozen --no-sync kirakira-agent gateway --config "$HOME/.kirakira/workspace/config.toml" --workspace "$HOME/.kirakira/workspace"
+uv run --frozen --no-sync kirakira-agent supervise --config "$HOME/.kirakira/workspace/config.toml" --workspace "$HOME/.kirakira/workspace"
 ```
 
 打开 http://localhost:2236。首次启动的主人账号为 `kirakira`，初始密码保存在工作区
 `web-auth/initial-password`，登录后需要修改。已有账号的用户名与密码在升级时保留。
 工作台中连接聊天模型后开始对话；模型必须支持所需的工具调用能力。
 
-gateway 在前台运行，`Ctrl+C` 正常停止；终端关闭后不会自动常驻。
-无命令启动或 `supervise` 使用 Runtime 的 supervisor，长期部署还需由系统服务管理进程。
+`supervise` 在前台运行服务并打开网页，`Ctrl+C` 正常停止；终端关闭后不会自动常驻，长期部署还需由系统服务管理进程。
+`gateway` 只运行服务、不带网页，适合下面的无界面使用；网页端口可用环境变量 `AKASHIC_WEB_PORT` 更改。
+工作区路径不要太深：其中的 Unix socket 路径超过系统上限（Linux 为 107 字节）时无法启动。
 默认只监听本机；远程访问应通过自己的隧道或代理连接。
 
 首次使用可以依次做三件事：在“个性与相处”中调整交流习惯，按[记忆说明](memory-proactive.md#本地记忆)
