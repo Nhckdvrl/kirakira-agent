@@ -52,6 +52,10 @@ class Subagents:
         # paths run on this event loop, so an asyncio lock is the whole mutex.
         self._steers: dict[str, list[tuple[str, str]]] = {}
         self._steer_lock = asyncio.Lock()
+        # Sessions whose run loop will still drain `_steers`. A background job stays
+        # unsettled after its loop ends, until the result is announced, so
+        # `settled` alone cannot say whether a queued message will ever be read.
+        self._running: set[str] = set()
 
     def read(self, key: str) -> tuple[OwnerRecord, Request, MessageReader] | None:
         return self._read(self.ctx.require(OWNER_STATE).open(self.ctx), self.ctx.require(MESSAGE_CATALOG), key)
@@ -199,6 +203,7 @@ class Subagents:
                 if await self._drain_steers(request.session_id, task=task) > 0:
                     return True
             _ = self._steers.pop(request.session_id, None)
+            self._running.discard(request.session_id)
             if not request.background:
                 await self._settle(key)
             return False
@@ -233,6 +238,10 @@ class Subagents:
             current = state.read(key)
             assert current is not None
             if not current.value["settled"]:
+                # 尚未开始的任务会在第一步前排空；已跑完、只等回传的任务没有人再读队列。
+                if (request.session_id not in self._running
+                        and await self.outcome(catalog.reader(request.session_id)) is not None):
+                    raise SubagentBusy("子任务已跑完，结果正在回传；消息未送达，请在回传结束后重试")
                 self._steers.setdefault(request.session_id, []).append(
                     ("steer:" + uuid4().hex, message))
                 return {"job_id": job_id, "mode": "steered", "status": "queued"}
@@ -258,7 +267,8 @@ class Subagents:
 
         task = await self.start(key)
         if background or request.background:
-            return {"job_id": job_id, "mode": "resumed_background", "status": "running"}
+            return {"job_id": job_id, "mode": "resumed_background", "status": "running",
+                    "note": "续跑结果不会主动回传，请用 spawn_manage 的 status/result 读取"}
         if task is not None:
             _ = await task.join()
         outcome = await self.outcome(catalog.reader(request.session_id))
@@ -423,6 +433,14 @@ class Subagents:
         # a parent message does not re-admit the turns before it.
         latest_input = reader.latest_input("subagent", through_seq=reader.head())
         task.boundary_hint = admitted.seq if latest_input is None else latest_input.seq
+        self._running.add(request.session_id)
+        try:
+            outcome = await self._rounds(task, key, request, reader)
+        finally:
+            self._running.discard(request.session_id)
+        await self._trace(request, outcome[0])
+
+    async def _rounds(self, task: Task, key: str, request: Request, reader: MessageReader) -> tuple[str, str]:
         while True:
             try:
                 # 1. 只有未关闭输入才进入原程序；最终消息或控制足以决定恢复方向。
@@ -446,8 +464,7 @@ class Subagents:
                 raise RuntimeError("子任务程序没有保存终态")
             # 3. 结算与收插话在同一把锁里二选一，回合末到达的插话不会被丢掉。
             if not await self._drain_or_finish(key, request, task, outcome):
-                break
-        await self._trace(request, outcome[0])
+                return outcome
 
     async def _settle(self, key: str) -> None:
         state = self.ctx.require(OWNER_STATE).open(self.ctx)
@@ -484,7 +501,10 @@ class Subagents:
             task.on_close(writer.expire)
         try:
             head = reader.head(source="subagent") if expected_source_head is None else expected_source_head
-            _ = await writer.append_async(request.input_id + ":" + action, Control(action, head, reason),
+            # 续跑会让同一子任务再次失败或取消；按本轮输入取 id，首轮仍是原 id。
+            latest = await run_file_io(lambda: reader.latest_input("subagent", through_seq=head))
+            round_id = request.input_id if latest is None else latest.message_id
+            _ = await writer.append_async(round_id + ":" + action, Control(action, head, reason),
                               expected_source_head=expected_source_head,
                               on_commit=None if on_commit is None else lambda _message, _inserted: on_commit())
         finally:

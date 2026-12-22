@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from importlib import import_module
-from functools import partial
 
 import asyncio
 from collections.abc import AsyncGenerator, Mapping
@@ -22,6 +21,7 @@ from plugins.ledger.contract import (
     OWNER_STATE,
     SESSION_ADMISSION,
     MessageReader,
+    OwnerTransaction,
 )
 from agent.plugin_composition.tasks import TASKS, Task
 from plugins.ledger.contract import Message
@@ -179,7 +179,8 @@ async def apply(ctx: Context) -> None:
         description=("向本会话派出的子任务继续发送指令：运行中排队插话，子任务在下一步"
                      "模型请求之前收到；已结束则沿用原上下文继续执行。"
                      "两种情况都写进子会话账本，可用 subagent_read 回看。"
-                     "不属于当前会话的 job_id 会被拒绝。"),
+                     "续跑的结果不会主动回传：同步续跑直接返回，后台续跑用 spawn_manage 读取。"
+                     "结果正在回传时会拒绝并提示稍后重试。不属于当前会话的 job_id 会被拒绝。"),
         parameters=SendInput.model_json_schema(),
         open=open_send,
         idempotent=False,
@@ -193,9 +194,13 @@ async def apply(ctx: Context) -> None:
                 return '工具不属于子任务原 profile'
             return {"source": "subagent", "session_id": reader.session_id}
 
+        # 插话写入后边界前移，守卫每次按当前边界核对；固定起始边界会把插话误判成来源已变而取消。
+        def check_admission(*, transaction: OwnerTransaction | None = None) -> None:
+            ctx.require(SOURCE_CHECK)(task, reader, "subagent", task.boundary_hint, transaction=transaction)
+
         return await ctx.require(REPLY_EXECUTE)(
                          ctx, task, reader, 'subagent',
-                         check_admission=partial(ctx.require(SOURCE_CHECK), task, reader, "subagent", task.boundary_hint),
+                         check_admission=check_admission,
                          authorize=authorize,
                          before_step=jobs.steer_before_step(reader.session_id, task=task),
                          tool_view=None,
