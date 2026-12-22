@@ -6,9 +6,9 @@
 
 > 全页每个数字都能追到工件或回归；凡是撑不住的说法，都已经撤掉并写明原因。
 
-> **⚠ 还有一个比上面更硬的问题，先去那一页。** 本项目是 [`kachofugetsu09/akashic-agent`](https://github.com/kachofugetsu09/akashic-agent) 的 fork。所以真正会被问倒的不是"为什么不用 Mem0"，而是"**你这是别人项目的 fork，哪部分是你的**"。
+> **⚠ 还有一个比上面更硬的问题。** 本项目是 [`kachofugetsu09/akashic-agent`](https://github.com/kachofugetsu09/akashic-agent) 的 fork。所以真正会被问倒的不是"为什么不用 Mem0"，而是"**你这是别人项目的 fork，哪部分是你的**"。
 >
-> 答案在[这个 fork 相对上游做了什么](fork-vs-upstream.md)，那一页逐条给了上游提交号。摘要：**出处系统（`ContextSource` / `ToolSource` / `ProgramSource`、不可变回执、`presented_message_ids`）在分叉点就已经是上游的**；**窗口规则上游比我们早 17 小时**；真正属于这个 fork 的是**字符级出处**、**按回执（而非按范围）的读取准入**，和**上游已经删掉的那条主动交互路线**。本页下面每一条都按这个口径标了来源。
+> 答案：**出处系统（`ContextSource` / `ToolSource` / `ProgramSource`、不可变回执、`presented_message_ids`）在分叉点就已经是上游的**；**窗口规则上游比我们早 17 小时**；真正属于这个 fork 的是**字符级出处**、**按回执（而非按范围）的读取准入**，和**上游已经删掉的那条主动交互路线**。本页下面每一条都按这个口径标了来源。
 
 ## 三十秒版本
 
@@ -360,4 +360,3 @@ uv run --frozen --no-sync python -m eval.offline_evidence
 - 第一段的统计：[`eval/significance.py`](../../eval/significance.py)，详见[证据与验证](../operations/verification.md)。
 - 第四节的反馈边界：[`eval/proactive_guarantees.py`](../../eval/proactive_guarantees.py)，证据在 [`artifacts/2026-11-06-proactive-bounds/`](../operations/evaluations/artifacts/2026-11-06-proactive-bounds/evidence.json)，回归在 `tests/test_proactive_guarantees.py`。
 - 第四节的行为层证据：[配对干预（12 组夹具，2026-11-07）](../operations/evaluations/2026-11-07-mail-history-intervention.md)，首轮 6 组见[邮件与可纠正跟进](../operations/evaluations/2026-10-21-mail-followups.md)。
-- **本页每条差异点是上游的还是这个 fork 的**：[这个 fork 相对上游 akashic 做了什么](fork-vs-upstream.md)，逐条给上游提交号与 ADR。
