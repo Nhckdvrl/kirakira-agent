@@ -13,8 +13,8 @@ SETUP_COMMANDS = frozenset({
     "configure-memory", "configure-proactive",
 })
 RUNTIME_HELP = """运行与管理（沿 Runtime 原有命令进入）：
-  gateway                       前台运行服务
-  supervise                     运行 supervisor；无命令时也进入 supervisor
+  supervise                     运行服务并打开网页；无命令时也进入这里
+  gateway                       只运行服务，不带网页
   exec --new|--session ID PROMPT 提交输入并等待结果
   app-server --stdio            程序化控制面
   dashboard                     单独启动工作台
@@ -108,7 +108,9 @@ def _run_setup(parser, args):
 
         initialize_workspace(workspace, profile=args.profile)
         print(f"已初始化 {workspace}。模型配置：kirakira-agent configure-model --help")
-        print(f"启动：kirakira-agent gateway --config {workspace / 'config.toml'} --workspace {workspace}")
+        # 只有 supervise 会默认打开网页；gateway 不带网页，适合无界面工作区。
+        start = "supervise" if args.profile == "web" else "gateway"
+        print(f"启动：kirakira-agent {start} --config {workspace / 'config.toml'} --workspace {workspace}")
         return
     if command == "upgrade":
         from .setup import upgrade_workspace

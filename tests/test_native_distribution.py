@@ -42,7 +42,11 @@ def test_public_cli_exposes_setup_and_rejects_invalid_configuration_before_start
                  "--model", "fixture", "--base-url", "http://127.0.0.1:1/v1")
     assert result.returncode == 2 and not missing.exists()
     workspace = tmp_path / "workspace"
-    assert cli("init", "--workspace", str(workspace), "--profile", "headless").returncode == 0
+    initialized = cli("init", "--workspace", str(workspace), "--profile", "headless")
+    assert initialized.returncode == 0 and "kirakira-agent gateway " in initialized.stdout
+    # gateway 不带网页；网页工作区必须提示能打开网页的命令。
+    web = cli("init", "--workspace", str(tmp_path / "web"), "--profile", "web")
+    assert web.returncode == 0 and "kirakira-agent supervise " in web.stdout
     before = {p.relative_to(workspace): p.read_bytes() for p in workspace.rglob("*") if p.is_file()}
     result = cli("configure-model", "--workspace", str(workspace), "--key-file", str(key),
                  "--model", "fixture", "--base-url", "http://127.0.0.1:1/v1",
