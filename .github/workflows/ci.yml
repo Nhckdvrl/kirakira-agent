@@ -14,10 +14,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  # A newer push replaces a pull request's running check; every commit on main
-  # keeps its own result.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A newer push replaces a pull request's running check. Every other run gets a
+  # group of its own, so each commit on main keeps its result: runs that share a
+  # group are cancelled while they queue, even with cancel-in-progress off.
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   contracts:
