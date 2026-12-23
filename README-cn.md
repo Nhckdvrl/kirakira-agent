@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nhckdvrl/kirakira-agent/actions/workflows/ci.yml"><img src="https://github.com/Nhckdvrl/kirakira-agent/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/Nhckdvrl/kirakira-agent/stargazers"><img src="https://img.shields.io/github/stars/Nhckdvrl/kirakira-agent?style=flat&logo=github&color=5bbcd6" alt="GitHub stars"></a>
   <img src="https://img.shields.io/badge/Python-3.14-64a8df" alt="Python 3.14">
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/Nhckdvrl/kirakira-agent?color=738bd7" alt="MIT License"></a>
 </p>
